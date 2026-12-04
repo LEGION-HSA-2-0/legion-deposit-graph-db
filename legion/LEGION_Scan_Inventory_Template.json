@@ -1,0 +1,720 @@
+{
+  "object_relation_graph": {
+    "directed": true,
+    "multigraph": true,
+    "graph": {},
+    "nodes": [
+      {
+        "data": {
+          "descriptors": {
+            "Name": "LEGION scan inventory template",
+            "Source columns": "Dateiname | Ordner | Datensatz | Ordnerpfad in Google Drive | Dateiart | Dublettenpaar | Hinweis | Dateiformat | Google-Drive-Link",
+            "CIDOC CRM version": "7.1.3",
+            "CRM namespace": "http://www.cidoc-crm.org/cidoc-crm/",
+            "CRMdig class": "http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object",
+            "Identity rule": "Drive IDs identify file occurrences. MD5 and byte size group file contents. Pair refers to the source duplicate group. Note is an English translation of the source inventory note.",
+            "Dataset use": "is_source_for records documented provenance. P106_is_composed_of links a release to its file contents, including re-encoded copies. No recorded use means that the inventory contains no record of use in either the final COHORS or CENTURIA release.",
+            "File storage": "The Drive links are external resources. Image files and PDFs are stored in Google Drive."
+          }
+        },
+        "id": 1
+      },
+      {
+        "data": {
+          "descriptors": {
+            "Key": "M002",
+            "Source field": "file_id",
+            "Subject URI": "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object",
+            "Predicate URI": "http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by",
+            "Object URI": "http://www.cidoc-crm.org/cidoc-crm/E42_Identifier",
+            "Rule": "Identifies digital information objects. Identical copies may have several storage occurrences.",
+            "Mapping status": "direct",
+            "Source": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html"
+          }
+        },
+        "id": 2
+      },
+      {
+        "data": {
+          "descriptors": {
+            "Key": "M032",
+            "Source field": "folder_path_drive_url_occurrence",
+            "Rule": "Technical storage evidence. A Drive folder is not classified as an archaeological campaign or an E53 Place.",
+            "Mapping status": "local",
+            "Source": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html"
+          }
+        },
+        "id": 3
+      },
+      {
+        "data": {
+          "descriptors": {
+            "Key": "M033",
+            "Source field": "status_confidence_priority_pending_deliveries",
+            "Rule": "Local controlled fields. Unknown indicates missing evidence. Uncalibrated confidence values do not express probabilities.",
+            "Mapping status": "local",
+            "Source": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html"
+          }
+        },
+        "id": 4
+      },
+      {
+        "data": {
+          "descriptors": {
+            "Key": "LEGION-release-components",
+            "Predicate URI": "http://www.cidoc-crm.org/cidoc-crm/P106_is_composed_of",
+            "Mapping status": "Scan inventory extension",
+            "Rule": "The final release comprises the digital contents documented in the release inventory."
+          }
+        },
+        "id": 5
+      }
+    ],
+    "relations": [
+      {
+        "src": 1,
+        "tgt": 2,
+        "lbl": "uses_rule"
+      },
+      {
+        "src": 1,
+        "tgt": 3,
+        "lbl": "uses_rule"
+      },
+      {
+        "src": 1,
+        "tgt": 4,
+        "lbl": "uses_rule"
+      },
+      {
+        "src": 1,
+        "tgt": 5,
+        "lbl": "uses_rule"
+      },
+      {
+        "src": 2,
+        "tgt": 1,
+        "lbl": "~uses_rule"
+      },
+      {
+        "src": 3,
+        "tgt": 1,
+        "lbl": "~uses_rule"
+      },
+      {
+        "src": 4,
+        "tgt": 1,
+        "lbl": "~uses_rule"
+      },
+      {
+        "src": 5,
+        "tgt": 1,
+        "lbl": "~uses_rule"
+      }
+    ]
+  },
+  "class_relation_graph": {
+    "directed": true,
+    "multigraph": true,
+    "graph": {},
+    "nodes": [
+      {
+        "data": {
+          "order": 0,
+          "descriptors": [
+            "Format",
+            "Dataset",
+            "Drive ID",
+            "Pair",
+            "Path",
+            "Link",
+            "Folder",
+            "File",
+            "Type",
+            "Note"
+          ]
+        },
+        "id": "Scan"
+      },
+      {
+        "data": {
+          "order": 1
+        },
+        "id": "File"
+      },
+      {
+        "data": {
+          "order": 2
+        },
+        "id": "Folder"
+      },
+      {
+        "data": {
+          "order": 3
+        },
+        "id": "Dataset"
+      },
+      {
+        "data": {
+          "order": 4
+        },
+        "id": "Path"
+      },
+      {
+        "data": {
+          "order": 5
+        },
+        "id": "Type"
+      },
+      {
+        "data": {
+          "order": 6
+        },
+        "id": "Pair"
+      },
+      {
+        "data": {
+          "order": 7
+        },
+        "id": "Note"
+      },
+      {
+        "data": {
+          "order": 8
+        },
+        "id": "Format"
+      },
+      {
+        "data": {
+          "order": 9
+        },
+        "id": "Link"
+      },
+      {
+        "data": {
+          "order": 10
+        },
+        "id": "E73_Information_Object"
+      },
+      {
+        "data": {
+          "order": 11
+        },
+        "id": "D1_Digital_Object"
+      },
+      {
+        "data": {
+          "order": 12,
+          "descriptors": [
+            "Size in bytes",
+            "MD5",
+            "MIME type"
+          ]
+        },
+        "id": "FileContent"
+      },
+      {
+        "data": {
+          "order": 13,
+          "descriptors": [
+            "Source",
+            "Name",
+            "Evidence",
+            "Version"
+          ]
+        },
+        "id": "DatasetRelease"
+      },
+      {
+        "data": {
+          "order": 14,
+          "descriptors": [
+            "Identifier"
+          ]
+        },
+        "id": "E42_Identifier"
+      },
+      {
+        "data": {
+          "order": 15,
+          "descriptors": [
+            "Folder",
+            "Path"
+          ]
+        },
+        "id": "DriveFolder"
+      },
+      {
+        "data": {
+          "order": 16,
+          "descriptors": [
+            "Source",
+            "Scope",
+            "Source columns",
+            "Excluded path",
+            "CIDOC CRM version",
+            "Identity rule",
+            "CRM namespace",
+            "Dataset use",
+            "CRMdig class",
+            "Name",
+            "File storage",
+            "Mapping file"
+          ]
+        },
+        "id": "ImportProfile"
+      },
+      {
+        "data": {
+          "order": 17,
+          "descriptors": [
+            "Key",
+            "Object URI",
+            "Source",
+            "Rule",
+            "Mapping status",
+            "Source field",
+            "Subject URI",
+            "Predicate URI"
+          ]
+        },
+        "id": "MappingRule"
+      },
+      {
+        "data": {
+          "order": 18
+        },
+        "id": "Name"
+      },
+      {
+        "data": {
+          "order": 19
+        },
+        "id": "Source"
+      },
+      {
+        "data": {
+          "order": 20
+        },
+        "id": "Source columns"
+      },
+      {
+        "data": {
+          "order": 21
+        },
+        "id": "CIDOC CRM version"
+      },
+      {
+        "data": {
+          "order": 22
+        },
+        "id": "CRM namespace"
+      },
+      {
+        "data": {
+          "order": 23
+        },
+        "id": "CRMdig class"
+      },
+      {
+        "data": {
+          "order": 24
+        },
+        "id": "Mapping file"
+      },
+      {
+        "data": {
+          "order": 25
+        },
+        "id": "Scope"
+      },
+      {
+        "data": {
+          "order": 26
+        },
+        "id": "Excluded path"
+      },
+      {
+        "data": {
+          "order": 27
+        },
+        "id": "Identity rule"
+      },
+      {
+        "data": {
+          "order": 28
+        },
+        "id": "Dataset use"
+      },
+      {
+        "data": {
+          "order": 29
+        },
+        "id": "File storage"
+      },
+      {
+        "data": {
+          "order": 30
+        },
+        "id": "Key"
+      },
+      {
+        "data": {
+          "order": 31
+        },
+        "id": "Source field"
+      },
+      {
+        "data": {
+          "order": 32
+        },
+        "id": "Subject URI"
+      },
+      {
+        "data": {
+          "order": 33
+        },
+        "id": "Predicate URI"
+      },
+      {
+        "data": {
+          "order": 34
+        },
+        "id": "Object URI"
+      },
+      {
+        "data": {
+          "order": 35
+        },
+        "id": "Rule"
+      },
+      {
+        "data": {
+          "order": 36
+        },
+        "id": "Mapping status"
+      },
+      {
+        "data": {
+          "order": 37
+        },
+        "id": "Version"
+      },
+      {
+        "data": {
+          "order": 38
+        },
+        "id": "Evidence"
+      },
+      {
+        "data": {
+          "order": 39
+        },
+        "id": "Drive ID"
+      },
+      {
+        "data": {
+          "order": 40
+        },
+        "id": "MD5"
+      },
+      {
+        "data": {
+          "order": 41
+        },
+        "id": "Size in bytes"
+      },
+      {
+        "data": {
+          "order": 42
+        },
+        "id": "MIME type"
+      },
+      {
+        "data": {
+          "order": 43
+        },
+        "id": "Identifier"
+      },
+      {
+        "id": "Example",
+        "data": {
+          "order": 44,
+          "descriptors": [
+            "Caption"
+          ]
+        }
+      },
+      {
+        "id": "Caption",
+        "data": {
+          "order": 45
+        }
+      }
+    ],
+    "relations": [
+      {
+        "src": "Scan",
+        "tgt": "DriveFolder",
+        "lbl": "is_in_folder"
+      },
+      {
+        "src": "Scan",
+        "tgt": "FileContent",
+        "lbl": "stores_content"
+      },
+      {
+        "src": "Scan",
+        "tgt": "DatasetRelease",
+        "lbl": "is_source_for"
+      },
+      {
+        "src": "E73_Information_Object",
+        "tgt": "E42_Identifier",
+        "lbl": "P1_is_identified_by"
+      },
+      {
+        "src": "FileContent",
+        "tgt": "DatasetRelease",
+        "lbl": "~P106_is_composed_of"
+      },
+      {
+        "src": "FileContent",
+        "tgt": "Scan",
+        "lbl": "~stores_content"
+      },
+      {
+        "src": "DatasetRelease",
+        "tgt": "FileContent",
+        "lbl": "P106_is_composed_of"
+      },
+      {
+        "src": "DatasetRelease",
+        "tgt": "Scan",
+        "lbl": "~is_source_for"
+      },
+      {
+        "src": "E42_Identifier",
+        "tgt": "E73_Information_Object",
+        "lbl": "~P1_is_identified_by"
+      },
+      {
+        "src": "DriveFolder",
+        "tgt": "Scan",
+        "lbl": "~is_in_folder"
+      },
+      {
+        "src": "ImportProfile",
+        "tgt": "MappingRule",
+        "lbl": "uses_rule"
+      },
+      {
+        "src": "MappingRule",
+        "tgt": "ImportProfile",
+        "lbl": "~uses_rule"
+      }
+    ]
+  },
+  "class_membership_graph": {
+    "directed": true,
+    "multigraph": false,
+    "graph": {},
+    "nodes": [
+      {
+        "id": "Scan"
+      },
+      {
+        "id": "File"
+      },
+      {
+        "id": "Folder"
+      },
+      {
+        "id": "Dataset"
+      },
+      {
+        "id": "Path"
+      },
+      {
+        "id": "Type"
+      },
+      {
+        "id": "Pair"
+      },
+      {
+        "id": "Note"
+      },
+      {
+        "id": "Format"
+      },
+      {
+        "id": "Link"
+      },
+      {
+        "id": "E73_Information_Object"
+      },
+      {
+        "id": "D1_Digital_Object"
+      },
+      {
+        "id": "FileContent"
+      },
+      {
+        "id": "DatasetRelease"
+      },
+      {
+        "id": "E42_Identifier"
+      },
+      {
+        "id": "DriveFolder"
+      },
+      {
+        "id": "ImportProfile"
+      },
+      {
+        "id": "MappingRule"
+      },
+      {
+        "id": 1
+      },
+      {
+        "id": "Name"
+      },
+      {
+        "id": "Source"
+      },
+      {
+        "id": "Source columns"
+      },
+      {
+        "id": "CIDOC CRM version"
+      },
+      {
+        "id": "CRM namespace"
+      },
+      {
+        "id": "CRMdig class"
+      },
+      {
+        "id": "Mapping file"
+      },
+      {
+        "id": "Scope"
+      },
+      {
+        "id": "Excluded path"
+      },
+      {
+        "id": "Identity rule"
+      },
+      {
+        "id": "Dataset use"
+      },
+      {
+        "id": "File storage"
+      },
+      {
+        "id": 2
+      },
+      {
+        "id": "Key"
+      },
+      {
+        "id": "Source field"
+      },
+      {
+        "id": "Subject URI"
+      },
+      {
+        "id": "Predicate URI"
+      },
+      {
+        "id": "Object URI"
+      },
+      {
+        "id": "Rule"
+      },
+      {
+        "id": "Mapping status"
+      },
+      {
+        "id": 3
+      },
+      {
+        "id": 4
+      },
+      {
+        "id": 5
+      },
+      {
+        "id": "Version"
+      },
+      {
+        "id": "Evidence"
+      },
+      {
+        "id": "Drive ID"
+      },
+      {
+        "id": "MD5"
+      },
+      {
+        "id": "Size in bytes"
+      },
+      {
+        "id": "MIME type"
+      },
+      {
+        "id": "Identifier"
+      },
+      {
+        "id": "Example"
+      },
+      {
+        "id": "Caption"
+      }
+    ],
+    "relations": [
+      {
+        "src": "E73_Information_Object",
+        "tgt": "D1_Digital_Object"
+      },
+      {
+        "src": "D1_Digital_Object",
+        "tgt": "FileContent"
+      },
+      {
+        "src": "D1_Digital_Object",
+        "tgt": "DatasetRelease"
+      },
+      {
+        "src": "ImportProfile",
+        "tgt": 1
+      },
+      {
+        "src": "MappingRule",
+        "tgt": 2
+      },
+      {
+        "src": "MappingRule",
+        "tgt": 3
+      },
+      {
+        "src": "MappingRule",
+        "tgt": 4
+      },
+      {
+        "src": "MappingRule",
+        "tgt": 5
+      }
+    ]
+  },
+  "local_folder": null,
+  "max_order": 46,
+  "user_tools": [],
+  "queries": {
+    "Scan inventory (9 columns)": "SELECT [Scan].[File], [Scan].[Folder], [Scan].[Dataset], [Scan].[Path], [Scan].[Type], [Scan].[Pair], [Scan].[Note], [Scan].[Format], [Scan].[Link]",
+    "Graph - COHORS and CENTURIA": "SELECT [Example].[Caption]"
+  },
+  "deposit_version": "1.6.36"
+}

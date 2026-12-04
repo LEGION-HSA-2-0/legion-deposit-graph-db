@@ -1,6 +1,10 @@
 # <img src="dep_cube.svg" width="32">Deposit
 Open source graph database engine focused on scientific data collection.
 
+## LEGION scan inventory
+
+This fork adds the LEGION database schema for digitised archaeological finds drawings. The macOS project view displays a nine-column inventory, scan previews and the relationships between source files and the COHORS and CENTURIA releases. [Open the database template and setup guide](legion/README.md).
+
 Created on 29. 4. 2013
 
 <details>
